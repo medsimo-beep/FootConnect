@@ -1,348 +1,895 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FootConnect</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --pitch:#0D3B2A; --turf:#145239; --turf-2:#1B6648; --chalk:#F4F7F2; --chalk-dim:#B9C9BF;
-  --card:#FFD23F; --red:#E5383B; --ink:#0A2218;
-  --display:'Barlow Condensed','Arial Narrow',sans-serif; --body:'Public Sans',system-ui,sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--body);background:var(--pitch);color:var(--chalk);line-height:1.55;min-height:100vh}
-button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid var(--card);outline-offset:2px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-
-/* header */
-header{position:sticky;top:0;z-index:20;background:rgba(13,59,42,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(244,247,242,.12)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:.5px}
-.logo svg{width:30px;height:30px}
-.logo span{color:var(--card)}
-.role{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--chalk-dim)}
-.role select{background:var(--turf);border:1px solid rgba(244,247,242,.25);border-radius:8px;padding:7px 10px}
-
-/* hero */
-.hero{position:relative;overflow:hidden;padding:72px 0 64px;border-bottom:1px solid rgba(244,247,242,.12)}
-.hero svg.lines{position:absolute;inset:0;width:100%;height:100%;opacity:.28;pointer-events:none}
-.hero svg.lines *{fill:none;stroke:var(--chalk);stroke-width:2;stroke-dasharray:1600;stroke-dashoffset:1600;animation:draw 2.2s ease forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.hero .wrap{position:relative}
-h1{font-family:var(--display);font-weight:800;font-size:clamp(44px,8vw,92px);line-height:.95;max-width:760px;letter-spacing:-.5px}
-.hero p{margin-top:20px;max-width:520px;color:var(--chalk-dim);font-size:18px}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.btn{border:0;border-radius:10px;padding:12px 20px;font-weight:600;transition:transform .12s ease,background .12s ease}
-.btn:active{transform:scale(.97)}
-.btn.primary{background:var(--card);color:var(--ink)}
-.btn.primary:hover{background:#ffdd6b}
-.btn.ghost{background:transparent;border:1.5px solid rgba(244,247,242,.4)}
-.btn.ghost:hover{background:rgba(244,247,242,.08)}
-.stats{display:flex;flex-wrap:wrap;gap:36px;margin-top:44px}
-.stats div b{display:block;font-family:var(--display);font-size:38px;line-height:1}
-.stats div span{font-size:14px;color:var(--chalk-dim)}
-
-/* tabs + filters */
-.tabs{display:flex;gap:6px;margin:36px 0 16px;border-bottom:1px solid rgba(244,247,242,.15);overflow-x:auto}
-.tab{background:none;border:0;padding:12px 18px;font-family:var(--display);font-size:22px;font-weight:700;color:var(--chalk-dim);border-bottom:3px solid transparent;white-space:nowrap}
-.tab[aria-selected="true"]{color:var(--chalk);border-color:var(--card)}
-.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
-.filters input,.filters select{background:var(--turf);border:1px solid rgba(244,247,242,.2);border-radius:10px;padding:10px 14px;min-width:160px}
-.filters input{flex:1;min-width:220px}
-.filters input::placeholder{color:var(--chalk-dim)}
-
-/* cards */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding-bottom:60px}
-.card{background:var(--turf);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;border:1px solid rgba(244,247,242,.08)}
-.thumb{position:relative;aspect-ratio:16/9;display:grid;place-items:center;background:linear-gradient(135deg,var(--turf-2),var(--pitch))}
-.thumb::before,.thumb::after{content:"";position:absolute;border:2px solid rgba(244,247,242,.25)}
-.thumb::before{left:50%;top:0;bottom:0;border-width:0 0 0 2px}
-.thumb::after{width:70px;height:70px;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
-.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;background:#000}
-.play{position:relative;z-index:1;width:54px;height:54px;border-radius:50%;background:var(--card);display:grid;place-items:center;border:0}
-.play svg{width:20px;height:20px;margin-left:3px;fill:var(--ink)}
-.tag{position:absolute;left:12px;bottom:12px;z-index:1;background:var(--pitch);padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600}
-.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
-.body h3{font-family:var(--display);font-size:24px;line-height:1.1}
-.meta{font-size:14px;color:var(--chalk-dim)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{background:rgba(244,247,242,.1);border-radius:6px;padding:3px 9px;font-size:13px}
-.chip.hot{background:var(--card);color:var(--ink);font-weight:600}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px}
-.avatar{width:42px;height:42px;border-radius:50%;background:var(--card);color:var(--ink);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:20px;flex:none}
-.who{display:flex;align-items:center;gap:12px}
-.connect{background:transparent;border:1.5px solid var(--card);color:var(--card);border-radius:8px;padding:7px 14px;font-weight:600;font-size:14px}
-.connect:hover{background:rgba(255,210,63,.12)}
-.connect.on{background:var(--card);color:var(--ink)}
-.like{background:none;border:0;color:var(--chalk-dim);font-size:14px;display:flex;align-items:center;gap:6px}
-.like.on{color:var(--red)}
-.empty{grid-column:1/-1;text-align:center;padding:50px 0;color:var(--chalk-dim)}
-
-/* modal + toast */
-dialog{margin:auto;border:0;border-radius:18px;background:var(--chalk);color:var(--ink);width:min(480px,92vw);padding:26px}
-dialog::backdrop{background:rgba(5,20,14,.7)}
-dialog h2{font-family:var(--display);font-size:32px;margin-bottom:14px}
-dialog label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
-dialog input,dialog select,dialog textarea{width:100%;padding:10px 12px;border:1.5px solid #b8c7bd;border-radius:10px;background:#fff}
-dialog textarea{min-height:80px;resize:vertical}
-.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
-dialog .btn.ghost{border-color:#9aaea2}
-dialog .btn.ghost:hover{background:#e3ebe5}
-#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,40px);background:var(--card);color:var(--ink);padding:12px 20px;border-radius:10px;font-weight:600;opacity:0;transition:.25s;z-index:50}
-#toast.show{opacity:1;transform:translate(-50%,0)}
-
-footer{border-top:1px solid rgba(244,247,242,.12);padding:28px 0;color:var(--chalk-dim);font-size:14px;text-align:center}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero svg.lines *{stroke-dashoffset:0}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FootConnect — Le réseau social du football</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #090d16;
+      color: #f8fafc;
+    }
+    .pitch-gradient {
+      background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.16), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(5, 150, 105, 0.12), transparent 50%),
+                  #090d16;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(51, 65, 85, 0.6);
+    }
+    .scrollbar-thin::-webkit-scrollbar {
+      width: 6px;
+    }
+    .scrollbar-thin::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.5);
+    }
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      background: rgba(16, 185, 129, 0.4);
+      border-radius: 9999px;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      70% { transform: scale(1.2); opacity: 0; }
+      100% { transform: scale(1.2); opacity: 0; }
+    }
+    .live-dot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: #10b981;
+      animation: pulse-ring 1.8s infinite;
+    }
+  </style>
 </head>
-<body>
+<body class="pitch-gradient min-h-screen flex flex-col">
 
-<header>
-  <div class="wrap bar">
-    <div class="logo">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#F4F7F2" stroke-width="2.5"/><path d="M16 9l5.5 4-2 6.5h-7L10.5 13z" fill="#FFD23F"/></svg>
-      Foot<span>Connect</span>
+  <!-- TOP NAVIGATION -->
+  <header class="sticky top-0 z-40 glass-card border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20 font-black text-slate-950 text-xl">
+          ⚽
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-lg tracking-tight text-white">Foot<span class="text-emerald-400">Connect</span></span>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Online</span>
+          </div>
+          <p class="text-[11px] text-slate-400 hidden sm:block">Clips • Vestiaire Live • Détection & Communauté</p>
+        </div>
+      </div>
+
+      <!-- NAVIGATION TABS -->
+      <nav class="flex items-center gap-1 sm:gap-2 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
+        <button onclick="switchTab('feed')" id="tab-feed" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-emerald-500 text-slate-950">
+          <span>🎬</span> <span>Clips</span>
+        </button>
+        <button onclick="switchTab('chat')" id="tab-chat" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-slate-300 hover:text-white">
+          <span>💬</span> <span>Chat</span>
+          <span id="chat-badge" class="ml-0.5 px-1.5 py-0.2 text-[10px] rounded-full bg-emerald-500/20 text-emerald-400">4</span>
+        </button>
+        <button onclick="switchTab('players')" id="tab-players" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-slate-300 hover:text-white">
+          <span>🏃</span> <span class="hidden sm:inline">Joueurs</span>
+        </button>
+        <button onclick="switchTab('deploy')" id="tab-deploy" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-slate-300 hover:text-white">
+          <span>🚀</span> <span class="hidden sm:inline">Guide</span>
+        </button>
+      </nav>
+
+      <!-- USER SESSION STATUS -->
+      <div id="auth-header-area" class="flex items-center gap-2"></div>
     </div>
-    <label class="role">I am a
-      <select id="role" aria-label="Your role">
-        <option value="player">Player</option>
-        <option value="scout">Scout</option>
-        <option value="team">Team</option>
-        <option value="manager">Manager</option>
-      </select>
-    </label>
-  </div>
-</header>
+  </header>
 
-<section class="hero">
-  <svg class="lines" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <rect x="60" y="40" width="1080" height="420"/><line x1="600" y1="40" x2="600" y2="460"/>
-    <circle cx="600" cy="250" r="80"/><rect x="60" y="140" width="150" height="220"/><rect x="990" y="140" width="150" height="220"/>
-  </svg>
-  <div class="wrap">
-    <h1>Get seen by the people who sign players.</h1>
-    <p>Post your best clips, find scouts and teams, and let clubs find the manager they need. All in one place.</p>
-    <div class="cta-row">
-      <button class="btn primary" id="mainCta"></button>
-      <button class="btn ghost" id="browse">Browse players</button>
+  <!-- MAIN CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- LEFT SIDEBAR: PROFILE & QUICK STATS -->
+    <aside class="lg:col-span-3 space-y-5">
+      <div id="profile-card" class="glass-card rounded-2xl p-5 shadow-xl"></div>
+
+      <!-- SESSION PERSISTENCE STATUS -->
+      <div class="glass-card rounded-2xl p-4 border-emerald-500/20">
+        <div class="flex items-center gap-2.5 mb-2">
+          <span class="relative w-2.5 h-2.5 rounded-full bg-emerald-400 live-dot"></span>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Session persistante</span>
+        </div>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Actualise la page (<kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-200">F5</kbd>) : ton compte, tes clips publiés et tes messages du Vestiaire restent enregistrés localement.
+        </p>
+      </div>
+
+      <!-- TRENDING TAGS -->
+      <div class="glass-card rounded-2xl p-5 hidden lg:block">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Tendances Terrain</h3>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterCategory('All')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-emerald-500/20 hover:text-emerald-300 text-slate-300 transition">#TousLesClips</button>
+          <button onclick="filterCategory('Skills')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-emerald-500/20 hover:text-emerald-300 text-slate-300 transition">#Skills</button>
+          <button onclick="filterCategory('Goals')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-emerald-500/20 hover:text-emerald-300 text-slate-300 transition">#TopButs</button>
+          <button onclick="filterCategory('Edits')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-emerald-500/20 hover:text-emerald-300 text-slate-300 transition">#Edits</button>
+          <button onclick="filterCategory('Matchday')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-emerald-500/20 hover:text-emerald-300 text-slate-300 transition">#Matchday</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CENTER WORKSPACE -->
+    <section class="lg:col-span-6 space-y-6">
+
+      <!-- VIEW 1: CLIPS FEED -->
+      <div id="view-feed" class="space-y-5">
+        <!-- PUBLISH CLIP BOX -->
+        <div class="glass-card rounded-2xl p-5 shadow-xl">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-bold text-base text-white flex items-center gap-2">
+              <span>🎥</span> Publier un nouveau clip
+            </h2>
+            <span class="text-xs text-slate-400">MP4, WebM ou Demo HD</span>
+          </div>
+
+          <form id="publish-form" onsubmit="handlePublishClip(event)" class="space-y-3">
+            <input type="text" id="clip-title" required placeholder="Titre du clip (ex: Enroulée lucarne à la 89e minute 🔥)"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <select id="clip-category" class="px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500">
+                <option value="Goals">⚽ Buts & Frappes</option>
+                <option value="Skills">⚡ Dribbles & Skills</option>
+                <option value="Edits">🎬 Montage / Edit</option>
+                <option value="Matchday">🏟️ Résumé Match</option>
+              </select>
+
+              <label class="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-dashed border-emerald-500/50 hover:border-emerald-400 text-xs font-semibold text-emerald-300 cursor-pointer transition">
+                <span>📁</span>
+                <span id="file-label-text">Choisir une vidéo locale</span>
+                <input type="file" id="clip-video-file" accept="video/*" class="hidden" onchange="handleFileSelect(event)" />
+              </label>
+            </div>
+
+            <div id="video-preview-wrapper" class="hidden rounded-xl overflow-hidden bg-black border border-slate-700 relative">
+              <video id="video-preview-player" controls class="w-full max-h-56 object-contain"></video>
+              <button type="button" onclick="clearSelectedVideo()" class="absolute top-2 right-2 bg-slate-900/80 hover:bg-red-600 text-white text-xs px-2.5 py-1 rounded-lg">Retirer</button>
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+              <p class="text-[11px] text-slate-400">Sans fichier vidéo, un replay HD animé est généré automatiquement.</p>
+              <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-emerald-500/20">
+                Publier le clip
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- FILTER BAR -->
+        <div class="flex items-center justify-between gap-2 overflow-x-auto pb-1">
+          <div class="flex items-center gap-2">
+            <button onclick="filterCategory('All')" data-cat="All" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-500 text-slate-950">Tous</button>
+            <button onclick="filterCategory('Goals')" data-cat="Goals" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Buts</button>
+            <button onclick="filterCategory('Skills')" data-cat="Skills" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Skills</button>
+            <button onclick="filterCategory('Edits')" data-cat="Edits" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Edits</button>
+            <button onclick="filterCategory('Matchday')" data-cat="Matchday" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Matchday</button>
+          </div>
+          <span id="clip-counter" class="text-xs text-slate-400 shrink-0">3 clips</span>
+        </div>
+
+        <!-- CLIPS LIST -->
+        <div id="clips-feed-container" class="space-y-5"></div>
+      </div>
+
+      <!-- VIEW 2: LIVE COMMUNITY CHAT -->
+      <div id="view-chat" class="hidden">
+        <div class="glass-card rounded-2xl overflow-hidden flex flex-col h-[620px] shadow-xl">
+          <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/60">
+            <div>
+              <h2 class="font-bold text-white flex items-center gap-2">
+                <span>💬</span> Vestiaire FootConnect
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400">En direct</span>
+              </h2>
+              <p class="text-xs text-slate-400">Discute tactique, mercato et matchs avec la communauté</p>
+            </div>
+            <select id="chat-room-select" onchange="switchChatRoom(this.value)" class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-semibold text-emerald-300 focus:outline-none">
+              <option value="Général">🏟️ #Général</option>
+              <option value="Mercato">🔁 #Mercato & Rumeurs</option>
+              <option value="Tactique">📋 #Tactique & Matchs</option>
+            </select>
+          </div>
+
+          <div id="chat-messages-box" class="flex-1 p-4 overflow-y-auto space-y-3 scrollbar-thin"></div>
+
+          <form onsubmit="handleSendChat(event)" class="p-3.5 border-t border-slate-800 bg-slate-900/80 flex items-center gap-2">
+            <input type="text" id="chat-input" required placeholder="Écris un message dans le vestiaire..."
+              class="flex-1 px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition">
+              Envoyer
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- VIEW 3: PLAYERS & SCOUTS DIRECTORY -->
+      <div id="view-players" class="hidden space-y-4">
+        <div class="glass-card rounded-2xl p-5">
+          <h2 class="font-bold text-lg text-white mb-1">🏃 Joueurs & Créateurs actifs</h2>
+          <p class="text-xs text-slate-400 mb-4">Suis les joueurs de la communauté et découvre leurs postes sur le terrain.</p>
+          <div id="players-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+        </div>
+      </div>
+
+      <!-- VIEW 4: DEPLOYMENT & ETAPES GUIDE -->
+      <div id="view-deploy" class="hidden space-y-4">
+        <div class="glass-card rounded-2xl p-6 space-y-5">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Architecture & Mise en ligne</span>
+              <h2 class="text-xl font-extrabold text-white mt-1">Checklist complète FootConnect (ETAPES.md)</h2>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Streamlit + Supabase</span>
+          </div>
+
+          <div class="space-y-4 text-sm text-slate-300">
+            <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
+              <h3 class="font-bold text-emerald-400 mb-2">Partie A — Tester sur ordinateur (VS Code)</h3>
+              <ul class="space-y-1.5 text-xs text-slate-300 list-disc pl-4">
+                <li>Installer Python (cocher <strong>Add Python to PATH</strong>) et VS Code.</li>
+                <li>Installer les dépendances : <code class="bg-slate-800 px-1.5 py-0.5 rounded text-emerald-300">pip install -r requirements.txt</code></li>
+                <li>Créer un projet sur <strong>supabase.com</strong> et exécuter <code class="bg-slate-800 px-1.5 py-0.5 rounded">setup.sql</code> puis <code class="bg-slate-800 px-1.5 py-0.5 rounded">chat.sql</code> dans SQL Editor.</li>
+                <li>Configurer <code class="bg-slate-800 px-1.5 py-0.5 rounded">.streamlit/secrets.toml</code> avec <strong>SUPABASE_URL</strong> et <strong>SUPABASE_KEY</strong>.</li>
+                <li>Lancer : <code class="bg-slate-800 px-1.5 py-0.5 rounded text-emerald-300">streamlit run footconnect_online.py</code></li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
+              <h3 class="font-bold text-emerald-400 mb-2">Partie B — Mettre en ligne (GitHub + Streamlit Cloud)</h3>
+              <ul class="space-y-1.5 text-xs text-slate-300 list-disc pl-4">
+                <li>Pousser le dossier sur GitHub (sans <code class="bg-slate-800 px-1.5 py-0.5 rounded">.streamlit/secrets.toml</code>).</li>
+                <li>Sur <strong>share.streamlit.io</strong>, sélectionner <code class="bg-slate-800 px-1.5 py-0.5 rounded">footconnect_online.py</code> et coller les Secrets.</li>
+                <li>Mettre à jour <strong>Site URL</strong> dans Supabase Authentication et réactiver <em>Confirm email</em>.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
+              <h3 class="font-bold text-emerald-400 mb-2">Partie C — Installer sur téléphone (PWA)</h3>
+              <ul class="space-y-1.5 text-xs text-slate-300 list-disc pl-4">
+                <li><strong>Android (Chrome) :</strong> Menu ⋮ → <em>Ajouter à l'écran d'accueil</em> / <em>Installer l'application</em>.</li>
+                <li><strong>iPhone (Safari) :</strong> Bouton Partager → <em>Sur l'écran d'accueil</em>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- RIGHT SIDEBAR: MINI LIVE CHAT & MATCHDAY WIDGET -->
+    <aside class="lg:col-span-3 space-y-5">
+      <div class="glass-card rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Aperçu Vestiaire</h3>
+          <button onclick="switchTab('chat')" class="text-xs font-semibold text-emerald-400 hover:underline">Ouvrir →</button>
+        </div>
+        <div id="mini-chat-preview" class="space-y-2.5 text-xs"></div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 bg-gradient-to-br from-emerald-950/50 to-slate-900/80 border-emerald-500/20">
+        <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Défi de la semaine</span>
+        <h3 class="font-bold text-white text-sm mt-2">Top Lucarne & Contrôle Orienté</h3>
+        <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+          Publie ton meilleur geste technique en 15 secondes max avec le tag <span class="text-emerald-400 font-semibold">#Skills</span>.
+        </p>
+        <button onclick="switchTab('feed'); document.getElementById('clip-title').focus();" class="mt-3 w-full py-2 rounded-xl bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-xs font-bold text-white transition">
+          Participer maintenant
+        </button>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- AUTH MODAL (LOGIN / REGISTER) -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl max-w-md w-full p-6 border border-slate-700 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="auth-modal-title" class="text-lg font-extrabold text-white">Connexion à FootConnect</h3>
+        <button onclick="closeAuthModal()" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+
+      <div class="flex gap-2 mb-4 bg-slate-900 p-1 rounded-xl">
+        <button type="button" id="mode-login-btn" onclick="setAuthMode('login')" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950">Se connecter</button>
+        <button type="button" id="mode-register-btn" onclick="setAuthMode('register')" class="flex-1 py-1.5 rounded-lg text-xs font-bold text-slate-300">Créer un compte</button>
+      </div>
+
+      <form onsubmit="handleAuthSubmit(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Pseudo / Nom sur le maillot</label>
+          <input type="text" id="auth-username" required placeholder="Ex: Mehdi_10"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Email</label>
+          <input type="email" id="auth-email" required placeholder="joueur@footconnect.app"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div id="register-extra-fields" class="hidden space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Poste préféré</label>
+            <select id="auth-position" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+              <option value="Ailier Gauche (AG)">Ailier Gauche (AG)</option>
+              <option value="Milieu Offensif (MOC)">Milieu Offensif (MOC)</option>
+              <option value="Buteur (BU)">Buteur (BU)</option>
+              <option value="Défenseur Central (DC)">Défenseur Central (DC)</option>
+              <option value="Gardien (GB)">Gardien (GB)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Club / Ville</label>
+            <input type="text" id="auth-club" placeholder="Ex: Casablanca FC"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
+          </div>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition mt-2">
+          Continuer
+        </button>
+      </form>
+
+      <div class="mt-4 pt-3 border-t border-slate-800">
+        <p class="text-[11px] text-slate-400 mb-2">Connexion rapide démo en 1 clic :</p>
+        <div class="flex gap-2">
+          <button type="button" onclick="quickDemoLogin('Mehdi_10', 'mehdi@footconnect.app', 'Ailier Gauche (AG)', 'Wydad / Casablanca')" class="flex-1 py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-emerald-300 font-semibold">
+            ⚡ @Mehdi_10
+          </button>
+          <button type="button" onclick="quickDemoLogin('SarahScout', 'sarah@footconnect.app', 'Recruteuse / Analyste', 'Raja / Paris')" class="flex-1 py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-sky-300 font-semibold">
+            🎯 @SarahScout
+          </button>
+        </div>
+      </div>
     </div>
-    <div class="stats">
-      <div><b id="sPlayers">0</b><span>players</span></div>
-      <div><b id="sClips">0</b><span>clips posted</span></div>
-      <div><b id="sTeams">0</b><span>teams recruiting</span></div>
-    </div>
   </div>
-</section>
 
-<main class="wrap" id="main">
-  <div class="tabs" role="tablist">
-    <button class="tab" role="tab" data-tab="clips" aria-selected="true">Gameplay</button>
-    <button class="tab" role="tab" data-tab="players" aria-selected="false">Players</button>
-    <button class="tab" role="tab" data-tab="teams" aria-selected="false">Teams and scouts</button>
-    <button class="tab" role="tab" data-tab="managers" aria-selected="false">Managers</button>
-  </div>
-  <div class="filters">
-    <input id="q" type="search" placeholder="Search by name, club or city" aria-label="Search">
-    <select id="pos" aria-label="Filter by position">
-      <option value="">All positions</option>
-      <option>Goalkeeper</option><option>Defender</option><option>Midfielder</option><option>Winger</option><option>Striker</option>
-    </select>
-  </div>
-  <div class="grid" id="grid"></div>
-</main>
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs shadow-2xl transition"></div>
 
-<footer>FootConnet. Built for the players nobody has seen yet.</footer>
+  <script>
+    // --- STATE & LOCALSTORAGE PERSISTENCE ---
+    const STORAGE_KEYS = {
+      USER: 'footconnect_user_v1',
+      CLIPS: 'footconnect_clips_v1',
+      CHAT: 'footconnect_chat_v1',
+      FOLLOWING: 'footconnect_following_v1'
+    };
 
-<dialog id="modal">
-  <form method="dialog" id="form">
-    <h2 id="mTitle"></h2>
-    <div id="mFields"></div>
-    <div class="actions">
-      <button type="button" class="btn ghost" id="cancel">Cancel</button>
-      <button type="submit" class="btn primary" id="submitBtn"></button>
-    </div>
-  </form>
-</dialog>
-<div id="toast" role="status" aria-live="polite"></div>
+    const DEFAULT_USER = {
+      username: 'Mehdi_10',
+      email: 'mehdi@footconnect.app',
+      position: 'Ailier Gauche (AG)',
+      club: 'Casablanca',
+      avatar: 'ME'
+    };
 
-<script>
-/* ---------- data ---------- */
-const POSITIONS=['Goalkeeper','Defender','Midfielder','Winger','Striker'];
-const seed={
-  players:[
-    {id:'p1',name:'Youssef El Amrani',pos:'Striker',age:19,club:'Free agent',city:'Casablanca',goals:21,assists:6,matches:28},
-    {id:'p2',name:'Lucas Ferreira',pos:'Winger',age:21,club:'Santos Youth',city:'Santos',goals:11,assists:17,matches:30},
-    {id:'p3',name:'Amara Diallo',pos:'Midfielder',age:20,club:'AS Dakar',city:'Dakar',goals:5,assists:12,matches:32},
-    {id:'p4',name:'Tom Keller',pos:'Goalkeeper',age:23,club:'FC Linden',city:'Leipzig',goals:0,assists:0,matches:26},
-    {id:'p5',name:'Sami Haddad',pos:'Defender',age:22,club:'Free agent',city:'Rabat',goals:3,assists:2,matches:29},
-    {id:'p6',name:'Diego Morales',pos:'Striker',age:18,club:'Atlético Norte',city:'Monterrey',goals:17,assists:4,matches:24}
-  ],
-  clips:[
-    {id:'c1',author:'Youssef El Amrani',pos:'Striker',title:'Hat trick against the league leaders',views:1840,likes:212},
-    {id:'c2',author:'Lucas Ferreira',pos:'Winger',title:'Five dribbles, one assist',views:3120,likes:480},
-    {id:'c3',author:'Tom Keller',pos:'Goalkeeper',title:'Penalty save in the 89th minute',views:2260,likes:305},
-    {id:'c4',author:'Amara Diallo',pos:'Midfielder',title:'Full match: passing and pressing map',views:980,likes:96},
-    {id:'c5',author:'Diego Morales',pos:'Striker',title:'Header from a corner, my 17th goal',views:1410,likes:177}
-  ],
-  teams:[
-    {id:'t1',name:'FC Atlas Rabat',kind:'Team',city:'Rabat',level:'Division 2',looking:['Striker','Left back']},
-    {id:'t2',name:'Nordvik IF',kind:'Team',city:'Oslo',level:'Division 3',looking:['Goalkeeper','Midfielder']},
-    {id:'t3',name:'Marta Silva',kind:'Scout',city:'Lisbon',level:'Covers Portugal and Brazil',looking:['Winger','Striker']},
-    {id:'t4',name:'Kofi Mensah',kind:'Scout',city:'Accra',level:'Covers West Africa, ages 16 to 21',looking:['Defender','Midfielder']}
-  ],
-  managers:[
-    {id:'m1',name:'Karim Bensaid',style:'High press, 4-3-3',exp:12,avail:true,city:'Casablanca'},
-    {id:'m2',name:'Elena Rossi',style:'Possession, 3-5-2',exp:8,avail:true,city:'Milan'},
-    {id:'m3',name:'Jonas Berg',style:'Counter-attack, 4-4-2',exp:15,avail:false,city:'Gothenburg'}
-  ]
-};
+    const INITIAL_CLIPS = [
+      {
+        id: 'clip-1',
+        author: 'Mehdi_10',
+        role: 'Ailier Gauche (AG)',
+        title: 'Petit pont + frappe enroulée pleine lucarne à l’entraînement 🔥⚽',
+        category: 'Skills',
+        createdAt: 'Il y a 18 min',
+        likes: 42,
+        liked: false,
+        videoUrl: null,
+        pitchTheme: 'from-emerald-900 via-teal-900 to-slate-950',
+        scoreLabel: '94 km/h • Top Lucarne',
+        comments: [
+          { author: 'Youssef_9', text: 'La trajectoire du ballon est incroyable !' },
+          { author: 'SarahScout', text: 'Super prise d’information avant le dribble.' }
+        ]
+      },
+      {
+        id: 'clip-2',
+        author: 'Youssef_9',
+        role: 'Buteur (BU)',
+        title: 'Coup franc direct à 25 mètres — Tournoi nocturne',
+        category: 'Goals',
+        createdAt: 'Il y a 1 h',
+        likes: 67,
+        liked: true,
+        videoUrl: null,
+        pitchTheme: 'from-sky-950 via-emerald-950 to-slate-950',
+        scoreLabel: '25.4m • Coup Franc Direct',
+        comments: [
+          { author: 'Mehdi_10', text: 'Le gardien n’a même pas bougé 👏' }
+        ]
+      },
+      {
+        id: 'clip-3',
+        author: 'AmineEditz',
+        role: 'Créateur Edits',
+        title: 'Matchday Edit — Ambiance stade & contre-attaque éclair ⚡',
+        category: 'Edits',
+        createdAt: 'Il y a 3 h',
+        likes: 89,
+        liked: false,
+        videoUrl: null,
+        pitchTheme: 'from-indigo-950 via-slate-900 to-emerald-950',
+        scoreLabel: '60 FPS • Matchday Cut',
+        comments: []
+      }
+    ];
 
-/* ---------- state (saved in the browser) ---------- */
-const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
-const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-const state={
-  tab:'clips',
-  role:load('fc_role','player'),
-  data:load('fc_data',seed),
-  connected:new Set(load('fc_connected',[])),
-  liked:new Set(load('fc_liked',[])),
-  videos:{} // uploaded files live only for this session
-};
-const persist=()=>{save('fc_data',state.data);save('fc_connected',[...state.connected]);save('fc_liked',[...state.liked]);save('fc_role',state.role)};
+    const INITIAL_CHAT = {
+      'Général': [
+        { author: 'Youssef_9', text: 'Qui est chaud pour un five ce soir à 21h ?', time: '13:42' },
+        { author: 'SarahScout', text: 'Bienvenue aux nouveaux joueurs inscrits aujourd’hui sur FootConnect !', time: '13:50' },
+        { author: 'AmineEditz', text: 'Je viens de poster mon nouveau montage Matchday dans le fil 🎬', time: '14:05' },
+        { author: 'Mehdi_10', text: 'Présent ! On teste la nouvelle compo en 4-3-3.', time: '14:12' }
+      ],
+      'Mercato': [
+        { author: 'SarahScout', text: 'Plusieurs clubs amateurs cherchent des latéraux rapides pour la phase retour.', time: '12:30' },
+        { author: 'Karim_DC', text: 'Disponible pour essais ce week-end sur Casablanca.', time: '13:15' }
+      ],
+      'Tactique': [
+        { author: 'Coach_Nabil', text: 'Toujours orienter son premier contrôle vers l’espace libre.', time: '11:20' }
+      ]
+    };
 
-/* ---------- helpers ---------- */
-const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const initials=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
-const fmt=n=>n>=1000?(n/1000).toFixed(1).replace('.0','')+'k':n;
-function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.id);toast.id=setTimeout(()=>t.classList.remove('show'),2200)}
+    const COMMUNITY_PLAYERS = [
+      { username: 'Mehdi_10', position: 'Ailier Gauche (AG)', club: 'Casablanca', clips: 12, rating: '88' },
+      { username: 'Youssef_9', position: 'Buteur (BU)', club: 'Rabat', clips: 19, rating: '90' },
+      { username: 'SarahScout', position: 'Analyste & Scout', club: 'Paris / Casa', clips: 7, rating: 'PRO' },
+      { username: 'Karim_DC', position: 'Défenseur Central (DC)', club: 'Marrakech', clips: 9, rating: '86' },
+      { username: 'AmineEditz', position: 'Créateur Edits', club: 'Tanger', clips: 24, rating: '91' },
+      { username: 'Coach_Nabil', position: 'Préparateur Tactique', club: 'Lyon', clips: 15, rating: 'UEFA' }
+    ];
 
-const ROLE_CTA={player:'Post a clip',scout:'Post what you are scouting',team:'Post a vacancy',manager:'Post your availability'};
-const CONNECT_LABEL={player:'Connect',scout:'Shortlist',team:'Contact',manager:'Connect'};
+    let currentUser = JSON.parse(localStorage.getItem(STORAGE_KEYS.USER)) || DEFAULT_USER;
+    let clips = JSON.parse(localStorage.getItem(STORAGE_KEYS.CLIPS)) || INITIAL_CLIPS;
+    let chatMessages = JSON.parse(localStorage.getItem(STORAGE_KEYS.CHAT)) || INITIAL_CHAT;
+    let following = JSON.parse(localStorage.getItem(STORAGE_KEYS.FOLLOWING)) || ['Youssef_9', 'SarahScout'];
 
-/* ---------- card templates ---------- */
-const playIcon='<svg viewBox="0 0 20 20"><path d="M3 1l16 9-16 9z"/></svg>';
-function clipCard(c){
-  const liked=state.liked.has(c.id);
-  const media=state.videos[c.id]?`<video src="${state.videos[c.id]}" controls></video>`:(c.link?`<a class="play" href="${esc(c.link)}" target="_blank" rel="noopener" aria-label="Watch ${esc(c.title)}">${playIcon}</a>`:`<button class="play" aria-label="Preview clip" data-toast="Demo clip: add a video link or file when you post.">${playIcon}</button>`);
-  return `<article class="card"><div class="thumb">${media}<span class="tag">${esc(c.pos)}</span></div>
-  <div class="body"><h3>${esc(c.title)}</h3>
-  <div class="who"><div class="avatar">${initials(c.author)}</div><div><div>${esc(c.author)}</div><div class="meta">${fmt(c.views)} views</div></div></div>
-  <div class="row"><button class="like ${liked?'on':''}" data-like="${c.id}">${liked?'♥':'♡'} ${c.likes+(liked?1:0)}</button>
-  <button class="connect ${state.connected.has(c.author)?'on':''}" data-connect="${esc(c.author)}">${state.connected.has(c.author)?'Connected':CONNECT_LABEL[state.role]}</button></div></div></article>`;
-}
-function playerCard(p){
-  const on=state.connected.has(p.id);
-  return `<article class="card"><div class="body"><div class="who"><div class="avatar">${initials(p.name)}</div><div><h3>${esc(p.name)}</h3><div class="meta">${esc(p.city)} · ${p.age} years old</div></div></div>
-  <div class="chips"><span class="chip hot">${esc(p.pos)}</span><span class="chip">${esc(p.club)}</span></div>
-  <div class="chips"><span class="chip">${p.matches} matches</span><span class="chip">${p.goals} goals</span><span class="chip">${p.assists} assists</span></div>
-  <div class="row"><span class="meta">${p.club==='Free agent'?'Open to offers':'Under contract'}</span>
-  <button class="connect ${on?'on':''}" data-connect="${p.id}">${on?'Connected':CONNECT_LABEL[state.role]}</button></div></div></article>`;
-}
-function teamCard(t){
-  const on=state.connected.has(t.id);
-  return `<article class="card"><div class="body"><div class="who"><div class="avatar">${initials(t.name)}</div><div><h3>${esc(t.name)}</h3><div class="meta">${esc(t.kind)} · ${esc(t.city)}</div></div></div>
-  <div class="meta">${esc(t.level)}</div>
-  <div><div class="meta" style="margin-bottom:6px">Looking for</div><div class="chips">${t.looking.map(l=>`<span class="chip hot">${esc(l)}</span>`).join('')}</div></div>
-  <div class="row"><span></span><button class="connect ${on?'on':''}" data-connect="${t.id}">${on?'Connected':CONNECT_LABEL[state.role]}</button></div></div></article>`;
-}
-function managerCard(m){
-  const on=state.connected.has(m.id);
-  return `<article class="card"><div class="body"><div class="who"><div class="avatar">${initials(m.name)}</div><div><h3>${esc(m.name)}</h3><div class="meta">${esc(m.city)} · ${m.exp} years coaching</div></div></div>
-  <div class="chips"><span class="chip">${esc(m.style)}</span><span class="chip ${m.avail?'hot':''}">${m.avail?'Available now':'Currently employed'}</span></div>
-  <div class="row"><span></span><button class="connect ${on?'on':''}" data-connect="${m.id}">${on?'Connected':CONNECT_LABEL[state.role]}</button></div></div></article>`;
-}
+    let activeCategory = 'All';
+    let activeChatRoom = 'Général';
+    let selectedVideoDataUrl = null;
+    let authMode = 'login';
 
-/* ---------- render ---------- */
-function render(){
-  const q=$('#q').value.trim().toLowerCase(), pos=$('#pos').value, d=state.data;
-  const match=o=>!q||Object.values(o).join(' ').toLowerCase().includes(q);
-  let items=[],tpl;
-  if(state.tab==='clips'){items=d.clips.filter(c=>match(c)&&(!pos||c.pos===pos));tpl=clipCard}
-  if(state.tab==='players'){items=d.players.filter(p=>match(p)&&(!pos||p.pos===pos));tpl=playerCard}
-  if(state.tab==='teams'){items=d.teams.filter(t=>match(t)&&(!pos||t.looking.includes(pos)));tpl=teamCard}
-  if(state.tab==='managers'){items=d.managers.filter(match);tpl=managerCard}
-  $('#grid').innerHTML=items.length?items.map(tpl).join(''):'<p class="empty">Nothing matches yet. Clear the filters or post something to get started.</p>';
-  $('#sPlayers').textContent=d.players.length;
-  $('#sClips').textContent=d.clips.length;
-  $('#sTeams').textContent=d.teams.length;
-  $('#mainCta').textContent=ROLE_CTA[state.role];
-  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===state.tab));
-  $('#pos').style.display=state.tab==='managers'?'none':'';
-}
+    function saveState() {
+      localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(currentUser));
+      localStorage.setItem(STORAGE_KEYS.CLIPS, JSON.stringify(clips));
+      localStorage.setItem(STORAGE_KEYS.CHAT, JSON.stringify(chatMessages));
+      localStorage.setItem(STORAGE_KEYS.FOLLOWING, JSON.stringify(following));
+    }
 
-/* ---------- modal forms ---------- */
-const posOptions=POSITIONS.map(p=>`<option>${p}</option>`).join('');
-const FORMS={
-  player:{title:'Post a clip',btn:'Publish clip',html:`
-    <label for="f1">Title</label><input id="f1" required maxlength="70" placeholder="Two goals in the cup semi-final">
-    <label for="f2">Your position</label><select id="f2">${posOptions}</select>
-    <label for="f3">Video link (YouTube, Drive, etc.)</label><input id="f3" type="url" placeholder="https://">
-    <label for="f4">Or choose a video file</label><input id="f4" type="file" accept="video/*">`},
-  team:{title:'Post a vacancy',btn:'Publish vacancy',html:`
-    <label for="f1">Team name</label><input id="f1" required maxlength="50">
-    <label for="f2">Position needed</label><select id="f2">${posOptions}</select>
-    <label for="f3">City</label><input id="f3" required maxlength="40">
-    <label for="f4">Level</label><input id="f4" maxlength="50" placeholder="Division 3, under 19, amateur...">`},
-  scout:{title:'Post what you are scouting',btn:'Publish',html:`
-    <label for="f1">Your name</label><input id="f1" required maxlength="50">
-    <label for="f2">Position you are looking for</label><select id="f2">${posOptions}</select>
-    <label for="f3">City</label><input id="f3" required maxlength="40">
-    <label for="f4">Region or age range</label><input id="f4" maxlength="60" placeholder="North Africa, ages 17 to 21">`},
-  manager:{title:'Post your availability',btn:'Publish',html:`
-    <label for="f1">Your name</label><input id="f1" required maxlength="50">
-    <label for="f2">Playing style</label><input id="f2" required maxlength="50" placeholder="High press, 4-3-3">
-    <label for="f3">City</label><input id="f3" required maxlength="40">
-    <label for="f4">Years of experience</label><input id="f4" type="number" min="0" max="60" value="3">`}
-};
-function openModal(){
-  const f=FORMS[state.role];
-  $('#mTitle').textContent=f.title; $('#submitBtn').textContent=f.btn;
-  $('#mFields').innerHTML=f.html; $('#modal').showModal();
-}
-$('#form').addEventListener('submit',e=>{
-  const v=i=>document.getElementById('f'+i)?.value.trim();
-  const id='n'+Date.now(), r=state.role, d=state.data;
-  if(r==='player'){
-    const file=document.getElementById('f4').files[0];
-    if(file){state.videos[id]=URL.createObjectURL(file)}
-    d.clips.unshift({id,author:'You',pos:v(2),title:v(1),views:0,likes:0,link:v(3)});
-    state.tab='clips';
-  }
-  if(r==='team'||r==='scout'){
-    d.teams.unshift({id,name:v(1),kind:r==='team'?'Team':'Scout',city:v(3),level:v(4)||'Open to all levels',looking:[v(2)]});
-    state.tab='teams';
-  }
-  if(r==='manager'){
-    d.managers.unshift({id,name:v(1),style:v(2),exp:+v(4)||0,avail:true,city:v(3)});
-    state.tab='managers';
-  }
-  persist(); render(); toast('Published');
-});
-$('#cancel').onclick=()=>$('#modal').close();
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
 
-/* ---------- events ---------- */
-$('#grid').addEventListener('click',e=>{
-  const c=e.target.closest('[data-connect]'),l=e.target.closest('[data-like]'),t=e.target.closest('[data-toast]');
-  if(c){const k=c.dataset.connect;state.connected.has(k)?state.connected.delete(k):state.connected.add(k);persist();render();toast(state.connected.has(k)?'Request sent':'Connection removed')}
-  if(l){const k=l.dataset.like;state.liked.has(k)?state.liked.delete(k):state.liked.add(k);persist();render()}
-  if(t)toast(t.dataset.toast);
-});
-document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{state.tab=t.dataset.tab;render()});
-$('#q').oninput=render; $('#pos').onchange=render;
-$('#role').onchange=e=>{state.role=e.target.value;persist();render()};
-$('#mainCta').onclick=openModal;
-$('#browse').onclick=()=>{state.tab='players';render();$('#main').scrollIntoView()};
+    // --- RENDER HEADER & PROFILE ---
+    function renderUserUI() {
+      const headerArea = document.getElementById('auth-header-area');
+      const profileCard = document.getElementById('profile-card');
 
-$('#role').value=state.role;
-render();
-</script>
+      if (currentUser) {
+        const initials = currentUser.username.slice(0, 2).toUpperCase();
+        headerArea.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span class="hidden md:inline text-xs font-semibold text-slate-300">@${currentUser.username}</span>
+            <button onclick="openAuthModal()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-emerald-400 border border-slate-700">
+              Changer
+            </button>
+          </div>
+        `;
+
+        const myClipsCount = clips.filter(c => c.author === currentUser.username).length;
+        profileCard.innerHTML = `
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 text-slate-950 font-black flex items-center justify-center text-base shadow-md">
+              ${initials}
+            </div>
+            <div class="min-w-0">
+              <h2 class="font-extrabold text-white truncate">@${currentUser.username}</h2>
+              <p class="text-xs text-emerald-400 font-medium truncate">${currentUser.position}</p>
+              <p class="text-[11px] text-slate-400 truncate">📍 ${currentUser.club || 'Terrain Local'}</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 mt-4 pt-4 border-t border-slate-800 text-center">
+            <div>
+              <div class="text-sm font-extrabold text-white">${myClipsCount}</div>
+              <div class="text-[10px] text-slate-400 uppercase">Clips</div>
+            </div>
+            <div>
+              <div class="text-sm font-extrabold text-emerald-400">${following.length}</div>
+              <div class="text-[10px] text-slate-400 uppercase">Suivis</div>
+            </div>
+            <div>
+              <div class="text-sm font-extrabold text-white">PRO</div>
+              <div class="text-[10px] text-slate-400 uppercase">Statut</div>
+            </div>
+          </div>
+          <button onclick="logoutUser()" class="mt-4 w-full py-1.5 rounded-xl bg-slate-900 hover:bg-red-950/60 text-slate-400 hover:text-red-300 text-xs font-semibold border border-slate-800 transition">
+            Se déconnecter
+          </button>
+        `;
+      } else {
+        headerArea.innerHTML = `
+          <button onclick="openAuthModal()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs">
+            Connexion
+          </button>
+        `;
+        profileCard.innerHTML = `
+          <div class="text-center py-2 space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-slate-800 mx-auto flex items-center justify-center text-xl">👤</div>
+            <div>
+              <h3 class="font-bold text-white text-sm">Mode Invité</h3>
+              <p class="text-xs text-slate-400 mt-1">Connecte-toi pour publier des clips et écrire dans le vestiaire.</p>
+            </div>
+            <button onclick="openAuthModal()" class="w-full py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">
+              Se connecter / S'inscrire
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    // --- NAVIGATION TABS ---
+    function switchTab(tabName) {
+      ['feed', 'chat', 'players', 'deploy'].forEach(name => {
+        document.getElementById(`view-${name}`).classList.toggle('hidden', name !== tabName);
+        const btn = document.getElementById(`tab-${name}`);
+        if (name === tabName) {
+          btn.classList.add('bg-emerald-500', 'text-slate-950');
+          btn.classList.remove('text-slate-300');
+        } else {
+          btn.classList.remove('bg-emerald-500', 'text-slate-950');
+          btn.classList.add('text-slate-300');
+        }
+      });
+      if (tabName === 'chat') renderChat();
+      if (tabName === 'players') renderPlayers();
+    }
+
+    // --- VIDEO FILE HANDLING ---
+    function handleFileSelect(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      document.getElementById('file-label-text').textContent = file.name.slice(0, 22);
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        selectedVideoDataUrl = evt.target.result;
+        const previewWrapper = document.getElementById('video-preview-wrapper');
+        const previewPlayer = document.getElementById('video-preview-player');
+        previewPlayer.src = selectedVideoDataUrl;
+        previewWrapper.classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearSelectedVideo() {
+      selectedVideoDataUrl = null;
+      document.getElementById('clip-video-file').value = '';
+      document.getElementById('file-label-text').textContent = 'Choisir une vidéo locale';
+      document.getElementById('video-preview-wrapper').classList.add('hidden');
+    }
+
+    function handlePublishClip(e) {
+      e.preventDefault();
+      if (!currentUser) {
+        openAuthModal();
+        return;
+      }
+      const title = document.getElementById('clip-title').value.trim();
+      const category = document.getElementById('clip-category').value;
+      if (!title) return;
+
+      const newClip = {
+        id: 'clip-' + Date.now(),
+        author: currentUser.username,
+        role: currentUser.position,
+        title,
+        category,
+        createdAt: 'À l’instant',
+        likes: 1,
+        liked: true,
+        videoUrl: selectedVideoDataUrl,
+        pitchTheme: 'from-emerald-900 via-slate-900 to-teal-950',
+        scoreLabel: 'HD • Publié en direct',
+        comments: []
+      };
+
+      clips.unshift(newClip);
+      try {
+        saveState();
+      } catch (err) {
+        // Fallback if local video exceeds localStorage quota
+        newClip.videoUrl = null;
+        saveState();
+      }
+
+      document.getElementById('clip-title').value = '';
+      clearSelectedVideo();
+      renderClips();
+      renderUserUI();
+      showToast('Clip publié sur FootConnect ! ⚽');
+    }
+
+    // --- CLIPS FEED RENDERING ---
+    function filterCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.classList.add('bg-emerald-500', 'text-slate-950');
+          btn.classList.remove('bg-slate-800', 'text-slate-300');
+        } else {
+          btn.classList.remove('bg-emerald-500', 'text-slate-950');
+          btn.classList.add('bg-slate-800', 'text-slate-300');
+        }
+      });
+      renderClips();
+    }
+
+    function toggleLike(clipId) {
+      const clip = clips.find(c => c.id === clipId);
+      if (!clip) return;
+      clip.liked = !clip.liked;
+      clip.likes += clip.liked ? 1 : -1;
+      saveState();
+      renderClips();
+    }
+
+    function addComment(e, clipId) {
+      e.preventDefault();
+      if (!currentUser) {
+        openAuthModal();
+        return;
+      }
+      const input = document.getElementById(`comment-input-${clipId}`);
+      const text = input.value.trim();
+      if (!text) return;
+      const clip = clips.find(c => c.id === clipId);
+      if (!clip) return;
+      clip.comments.push({ author: currentUser.username, text });
+      saveState();
+      renderClips();
+    }
+
+    function renderClips() {
+      const container = document.getElementById('clips-feed-container');
+      const filtered = activeCategory === 'All' ? clips : clips.filter(c => c.category === activeCategory);
+      document.getElementById('clip-counter').textContent = `${filtered.length} clip${filtered.length > 1 ? 's' : ''}`;
+
+      container.innerHTML = filtered.map(clip => {
+        const mediaBlock = clip.videoUrl
+          ? `<video src="${clip.videoUrl}" controls class="w-full max-h-80 bg-black object-contain"></video>`
+          : `<div class="relative h-56 bg-gradient-to-br ${clip.pitchTheme} flex flex-col items-center justify-center p-6 text-center overflow-hidden">
+               <div class="absolute inset-4 border border-white/15 rounded-xl pointer-events-none"></div>
+               <div class="w-16 h-16 rounded-full border border-white/20 flex items-center justify-center mb-3 bg-emerald-500/20 backdrop-blur-sm">
+                 <span class="text-3xl">⚽</span>
+               </div>
+               <span class="px-3 py-1 rounded-full bg-black/40 border border-emerald-400/30 text-emerald-300 text-xs font-bold">
+                 ${clip.scoreLabel}
+               </span>
+               <p class="text-[11px] text-slate-300 mt-2 max-w-xs">Aperçu tactique FootConnect • Séquence ${clip.category}</p>
+             </div>`;
+
+        const commentsHtml = clip.comments.map(cm => `
+          <div class="text-xs bg-slate-900/80 px-3 py-2 rounded-lg border border-slate-800/80">
+            <span class="font-bold text-emerald-400">@${cm.author}</span>
+            <span class="text-slate-300 ml-1.5">${cm.text}</span>
+          </div>
+        `).join('');
+
+        return `
+          <article class="glass-card rounded-2xl overflow-hidden shadow-xl">
+            <div class="p-4 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center font-bold text-emerald-400 text-sm">
+                  ${clip.author.slice(0, 2).toUpperCase()}
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-bold text-sm text-white">@${clip.author}</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">${clip.role}</span>
+                  </div>
+                  <p class="text-[11px] text-slate-400">${clip.createdAt}</p>
+                </div>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
+                #${clip.category}
+              </span>
+            </div>
+
+            <div class="px-4 pb-3">
+              <p class="text-sm font-semibold text-slate-100">${clip.title}</p>
+            </div>
+
+            <div class="border-y border-slate-800/80">
+              ${mediaBlock}
+            </div>
+
+            <div class="p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <button onclick="toggleLike('${clip.id}')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition ${clip.liked ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                    <span>🔥</span> <span>${clip.likes}</span>
+                  </button>
+                  <span class="text-xs text-slate-400">💬 ${clip.comments.length} commentaire${clip.comments.length > 1 ? 's' : ''}</span>
+                </div>
+                <button onclick="showToast('Lien du clip copié !')" class="text-xs text-slate-400 hover:text-emerald-400 font-semibold">
+                  Partager ↗
+                </button>
+              </div>
+
+              ${commentsHtml ? `<div class="space-y-1.5">${commentsHtml}</div>` : ''}
+
+              <form onsubmit="addComment(event, '${clip.id}')" class="flex items-center gap-2 pt-1">
+                <input type="text" id="comment-input-${clip.id}" placeholder="Ajouter un commentaire..."
+                  class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+                <button type="submit" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-xs font-bold text-slate-200 transition">
+                  Publier
+                </button>
+              </form>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // --- CHAT RENDERING ---
+    function switchChatRoom(room) {
+      activeChatRoom = room;
+      renderChat();
+    }
+
+    function handleSendChat(e) {
+      e.preventDefault();
+      if (!currentUser) {
+        openAuthModal();
+        return;
+      }
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const now = new Date();
+      const time = now.toTimeString().slice(0, 5);
+      if (!chatMessages[activeChatRoom]) chatMessages[activeChatRoom] = [];
+      chatMessages[activeChatRoom].push({
+        author: currentUser.username,
+        text,
+        time
+      });
+
+      input.value = '';
+      saveState();
+      renderChat();
+      renderMiniChat();
+    }
+
+    function renderChat() {
+      const box = document.getElementById('chat-messages-box');
+      const list = chatMessages[activeChatRoom] || [];
+      document.getElementById('chat-badge').textContent = list.length;
+
+      box.innerHTML = list.map(msg => {
+        const isMe = currentUser && msg.author === currentUser.username;
+        return `
+          <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
+            <div class="max-w-[82%] rounded-2xl px-3.5 py-2.5 ${isMe ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800/90 text-slate-100 border border-slate-700'}">
+              <div class="flex items-center justify-between gap-3 mb-0.5">
+                <span class="text-[11px] font-extrabold ${isMe ? 'text-slate-900' : 'text-emerald-400'}">@${msg.author}</span>
+                <span class="text-[10px] ${isMe ? 'text-slate-800' : 'text-slate-400'}">${msg.time}</span>
+              </div>
+              <p class="text-xs sm:text-sm leading-snug">${msg.text}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderMiniChat() {
+      const preview = document.getElementById('mini-chat-preview');
+      const recent = (chatMessages['Général'] || []).slice(-3);
+      preview.innerHTML = recent.map(m => `
+        <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-emerald-400">@${m.author}</span>
+            <span class="text-[10px] text-slate-500">${m.time}</span>
+          </div>
+          <p class="text-slate-300 mt-0.5 line-clamp-2">${m.text}</p>
+        </div>
+      `).join('');
+    }
+
+    // --- PLAYERS DIRECTORY ---
+    function toggleFollow(username) {
+      if (following.includes(username)) {
+        following = following.filter(u => u !== username);
+      } else {
+        following.push(username);
+      }
+      saveState();
+      renderPlayers();
+      renderUserUI();
+    }
+
+    function renderPlayers() {
+      const container = document.getElementById('players-list');
+      container.innerHTML = COMMUNITY_PLAYERS.map(p => {
+        const isFollowing = following.includes(p.username);
+        return `
+          <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-sm text-white truncate">@${p.username}</span>
+                <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400">${p.rating}</span>
+              </div>
+              <p class="text-xs text-slate-400 truncate">${p.position}</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">📍 ${p.club} • ${p.clips} clips</p>
+            </div>
+            <button onclick="toggleFollow('${p.username}')" class="px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 transition ${isFollowing ? 'bg-slate-800 text-emerald-400 border border-emerald-500/30' : 'bg-emerald-500 text-slate-950'}">
+              ${isFollowing ? 'Suivi ✓' : '+ Suivre'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- AUTH MODAL CONTROLS ---
+    function openAuthModal() {
+      document.getElementById('auth-modal').classList.remove('hidden');
+    }
+    function closeAuthModal() {
+      document.getElementById('auth-modal').classList.add('hidden');
+    }
+    function setAuthMode(mode) {
+      authMode = mode;
+      const isReg = mode === 'register';
+      document.getElementById('register-extra-fields').classList.toggle('hidden', !isReg);
+      document.getElementById('auth-modal-title').textContent = isReg ? 'Créer un compte FootConnect' : 'Connexion à FootConnect';
+      document.getElementById('mode-login-btn').className = `flex-1 py-1.5 rounded-lg text-xs font-bold ${!isReg ? 'bg-emerald-500 text-slate-950' : 'text-slate-300'}`;
+      document.getElementById('mode-register-btn').className = `flex-1 py-1.5 rounded-lg text-xs font-bold ${isReg ? 'bg-emerald-500 text-slate-950' : 'text-slate-300'}`;
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const username = document.getElementById('auth-username').value.trim().replace(/^@/, '');
+      const email = document.getElementById('auth-email').value.trim();
+      const position = document.getElementById('auth-position').value || 'Milieu Polyvalent';
+      const club = document.getElementById('auth-club').value.trim() || 'Club Local';
+
+      currentUser = { username, email, position, club };
+      saveState();
+      closeAuthModal();
+      renderUserUI();
+      showToast(`Bienvenue sur le terrain, @${username} !`);
+    }
+
+    function quickDemoLogin(username, email, position, club) {
+      currentUser = { username, email, position, club };
+      saveState();
+      closeAuthModal();
+      renderUserUI();
+      showToast(`Connecté en tant que @${username}`);
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      localStorage.removeItem(STORAGE_KEYS.USER);
+      renderUserUI();
+      showToast('Déconnecté.');
+    }
+
+    // --- INITIALIZE APP ---
+    renderUserUI();
+    renderClips();
+    renderChat();
+    renderMiniChat();
+  </script>
 </body>
 </html>
