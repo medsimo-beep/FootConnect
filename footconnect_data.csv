@@ -1,0 +1,10 @@
+record_type,id,user_id,target_id,clip_id,name,role,kind,city,position,pos,club,age,author_name,title,link,video_url,level,looking,style,exp,content,created_at
+profiles,00000000-0000-4000-8000-000000000001,,,,Joueur Exemple,Player,,Ville Fictive,Striker,,Club Exemple,20,,,,,,,,,,
+profiles,00000000-0000-4000-8000-000000000002,,,,Recruteur Exemple,Scout,,Ville Fictive,,,,,,,,,,,,,,
+profiles,00000000-0000-4000-8000-000000000003,,,,Coach Exemple,Manager,,Ville Fictive,,,,,,,,,,,,,,
+clips,00000000-0000-4000-8000-000000000101,00000000-0000-4000-8000-000000000001,,,,,,,,Striker,,,Joueur Exemple,"Clip fictif, but de démonstration",https://example.com/video,,,,,,,2026-01-01T12:00:00+00:00
+likes,,00000000-0000-4000-8000-000000000002,,00000000-0000-4000-8000-000000000101,,,,,,,,,,,,,,,,,,
+listings,00000000-0000-4000-8000-000000000201,00000000-0000-4000-8000-000000000002,,,Recruteur Exemple,,Scout,Ville Fictive,,,,,,,,,U17-U21,Striker,,,,2026-01-01T12:00:00+00:00
+listings,00000000-0000-4000-8000-000000000202,00000000-0000-4000-8000-000000000003,,,Coach Exemple,,Manager,Ville Fictive,,,,,,,,,,,"Pressing haut, 4-3-3",5,,2026-01-01T12:00:00+00:00
+connections,,00000000-0000-4000-8000-000000000002,00000000-0000-4000-8000-000000000001,,,,,,,,,,,,,,,,,,,
+chat_messages,00000000-0000-4000-8000-000000000301,00000000-0000-4000-8000-000000000001,,,,,,,,,,,Joueur Exemple,,,,,,,,Message d'exemple,2026-01-01T12:00:00+00:00
