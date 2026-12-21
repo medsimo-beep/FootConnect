@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FootConnect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pitch:#0D3B2A; --turf:#145239; --turf-2:#1B6648; --chalk:#F4F7F2; --chalk-dim:#B9C9BF;
+  --card:#FFD23F; --red:#E5383B; --ink:#0A2218;
+  --display:'Barlow Condensed','Arial Narrow',sans-serif; --body:'Public Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--pitch);color:var(--chalk);line-height:1.55;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--card);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(13,59,42,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(244,247,242,.12)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:.5px}
+.logo svg{width:30px;height:30px}
+.logo span{color:var(--card)}
+.role{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--chalk-dim)}
+.role select{background:var(--turf);border:1px solid rgba(244,247,242,.25);border-radius:8px;padding:7px 10px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:72px 0 64px;border-bottom:1px solid rgba(244,247,242,.12)}
+.hero svg.lines{position:absolute;inset:0;width:100%;height:100%;opacity:.28;pointer-events:none}
+.hero svg.lines *{fill:none;stroke:var(--chalk);stroke-width:2;stroke-dasharray:1600;stroke-dashoffset:1600;animation:draw 2.2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero .wrap{position:relative}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(44px,8vw,92px);line-height:.95;max-width:760px;letter-spacing:-.5px}
+.hero p{margin-top:20px;max-width:520px;color:var(--chalk-dim);font-size:18px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{border:0;border-radius:10px;padding:12px 20px;font-weight:600;transition:transform .12s ease,background .12s ease}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--card);color:var(--ink)}
+.btn.primary:hover{background:#ffdd6b}
+.btn.ghost{background:transparent;border:1.5px solid rgba(244,247,242,.4)}
+.btn.ghost:hover{background:rgba(244,247,242,.08)}
+.stats{display:flex;flex-wrap:wrap;gap:36px;margin-top:44px}
+.stats div b{display:block;font-family:var(--display);font-size:38px;line-height:1}
+.stats div span{font-size:14px;color:var(--chalk-dim)}
+
+/* tabs + filters */
+.tabs{display:flex;gap:6px;margin:36px 0 16px;border-bottom:1px solid rgba(244,247,242,.15);overflow-x:auto}
+.tab{background:none;border:0;padding:12px 18px;font-family:var(--display);font-size:22px;font-weight:700;color:var(--chalk-dim);border-bottom:3px solid transparent;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--chalk);border-color:var(--card)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.filters input,.filters select{background:var(--turf);border:1px solid rgba(244,247,242,.2);border-radius:10px;padding:10px 14px;min-width:160px}
+.filters input{flex:1;min-width:220px}
+.filters input::placeholder{color:var(--chalk-dim)}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding-bottom:60px}
+.card{background:var(--turf);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;border:1px solid rgba(244,247,242,.08)}
+.thumb{position:relative;aspect-ratio:16/9;display:grid;place-items:center;background:linear-gradient(135deg,var(--turf-2),var(--pitch))}
+.thumb::before,.thumb::after{content:"";position:absolute;border:2px solid rgba(244,247,242,.25)}
+.thumb::before{left:50%;top:0;bottom:0;border-width:0 0 0 2px}
+.thumb::after{width:70px;height:70px;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
+.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;background:#000}
+.play{position:relative;z-index:1;width:54px;height:54px;border-radius:50%;background:var(--card);display:grid;place-items:center;border:0}
+.play svg{width:20px;height:20px;margin-left:3px;fill:var(--ink)}
+.tag{position:absolute;left:12px;bottom:12px;z-index:1;background:var(--pitch);padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h3{font-family:var(--display);font-size:24px;line-height:1.1}
+.meta{font-size:14px;color:var(--chalk-dim)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:rgba(244,247,242,.1);border-radius:6px;padding:3px 9px;font-size:13px}
+.chip.hot{background:var(--card);color:var(--ink);font-weight:600}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--card);color:var(--ink);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:20px;flex:none}
+.who{display:flex;align-items:center;gap:12px}
+.connect{background:transparent;border:1.5px solid var(--card);color:var(--card);border-radius:8px;padding:7px 14px;font-weight:600;font-size:14px}
+.connect:hover{background:rgba(255,210,63,.12)}
+.connect.on{background:var(--card);color:var(--ink)}
+.like{background:none;border:0;color:var(--chalk-dim);font-size:14px;display:flex;align-items:center;gap:6px}
+.like.on{color:var(--red)}
+.empty{grid-column:1/-1;text-align:center;padding:50px 0;color:var(--chalk-dim)}
+
+/* modal + toast */
+dialog{margin:auto;border:0;border-radius:18px;background:var(--chalk);color:var(--ink);width:min(480px,92vw);padding:26px}
+dialog::backdrop{background:rgba(5,20,14,.7)}
+dialog h2{font-family:var(--display);font-size:32px;margin-bottom:14px}
+dialog label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+dialog input,dialog select,dialog textarea{width:100%;padding:10px 12px;border:1.5px solid #b8c7bd;border-radius:10px;background:#fff}
+dialog textarea{min-height:80px;resize:vertical}
+.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+dialog .btn.ghost{border-color:#9aaea2}
+dialog .btn.ghost:hover{background:#e3ebe5}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,40px);background:var(--card);color:var(--ink);padding:12px 20px;border-radius:10px;font-weight:600;opacity:0;transition:.25s;z-index:50}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+footer{border-top:1px solid rgba(244,247,242,.12);padding:28px 0;color:var(--chalk-dim);font-size:14px;text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero svg.lines *{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#F4F7F2" stroke-width="2.5"/><path d="M16 9l5.5 4-2 6.5h-7L10.5 13z" fill="#FFD23F"/></svg>
+      Foot<span>Connect</span>
+    </div>
+    <label class="role">I am a
+      <select id="role" aria-label="Your role">
+        <option value="player">Player</option>
+        <option value="scout">Scout</option>
+        <option value="team">Team</option>
+        <option value="manager">Manager</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<section class="hero">
+  <svg class="lines" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect x="60" y="40" width="1080" height="420"/><line x1="600" y1="40" x2="600" y2="460"/>
+    <circle cx="600" cy="250" r="80"/><rect x="60" y="140" width="150" height="220"/><rect x="990" y="140" width="150" height="220"/>
+  </svg>
+  <div class="wrap">
+    <h1>Get seen by the people who sign players.</h1>
+    <p>Post your best clips, find scouts and teams, and let clubs find the manager they need. All in one place.</p>
+    <div class="cta-row">
+      <button class="btn primary" id="mainCta"></button>
+      <button class="btn ghost" id="browse">Browse players</button>
+    </div>
+    <div class="stats">
+      <div><b id="sPlayers">0</b><span>players</span></div>
+      <div><b id="sClips">0</b><span>clips posted</span></div>
+      <div><b id="sTeams">0</b><span>teams recruiting</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap" id="main">
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="clips" aria-selected="true">Gameplay</button>
+    <button class="tab" role="tab" data-tab="players" aria-selected="false">Players</button>
+    <button class="tab" role="tab" data-tab="teams" aria-selected="false">Teams and scouts</button>
+    <button class="tab" role="tab" data-tab="managers" aria-selected="false">Managers</button>
+  </div>
+  <div class="filters">
+    <input id="q" type="search" placeholder="Search by name, club or city" aria-label="Search">
+    <select id="pos" aria-label="Filter by position">
+      <option value="">All positions</option>
+      <option>Goalkeeper</option><option>Defender</option><option>Midfielder</option><option>Winger</option><option>Striker</option>
+    </select>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>FootConnet. Built for the players nobody has seen yet.</footer>
+
+<dialog id="modal">
+  <form method="dialog" id="form">
+    <h2 id="mTitle"></h2>
+    <div id="mFields"></div>
+    <div class="actions">
+      <button type="button" class="btn ghost" id="cancel">Cancel</button>
+      <button type="submit" class="btn primary" id="submitBtn"></button>
+    </div>
+  </form>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ---------- data ---------- */
+const POSITIONS=['Goalkeeper','Defender','Midfielder','Winger','Striker'];
+const seed={
+  players:[
+    {id:'p1',name:'Youssef El Amrani',pos:'Striker',age:19,club:'Free agent',city:'Casablanca',goals:21,assists:6,matches:28},
+    {id:'p2',name:'Lucas Ferreira',pos:'Winger',age:21,club:'Santos Youth',city:'Santos',goals:11,assists:17,matches:30},
+    {id:'p3',name:'Amara Diallo',pos:'Midfielder',age:20,club:'AS Dakar',city:'Dakar',goals:5,assists:12,matches:32},
+    {id:'p4',name:'Tom Keller',pos:'Goalkeeper',age:23,club:'FC Linden',city:'Leipzig',goals:0,assists:0,matches:26},
+    {id:'p5',name:'Sami Haddad',pos:'Defender',age:22,club:'Free agent',city:'Rabat',goals:3,assists:2,matches:29},
+    {id:'p6',name:'Diego Morales',pos:'Striker',age:18,club:'Atlético Norte',city:'Monterrey',goals:17,assists:4,matches:24}
+  ],
+  clips:[
+    {id:'c1',author:'Youssef El Amrani',pos:'Striker',title:'Hat trick against the league leaders',views:1840,likes:212},
+    {id:'c2',author:'Lucas Ferreira',pos:'Winger',title:'Five dribbles, one assist',views:3120,likes:480},
+    {id:'c3',author:'Tom Keller',pos:'Goalkeeper',title:'Penalty save in the 89th minute',views:2260,likes:305},
+    {id:'c4',author:'Amara Diallo',pos:'Midfielder',title:'Full match: passing and pressing map',views:980,likes:96},
+    {id:'c5',author:'Diego Morales',pos:'Striker',title:'Header from a corner, my 17th goal',views:1410,likes:177}
+  ],
+  teams:[
+    {id:'t1',name:'FC Atlas Rabat',kind:'Team',city:'Rabat',level:'Division 2',looking:['Striker','Left back']},
+    {id:'t2',name:'Nordvik IF',kind:'Team',city:'Oslo',level:'Division 3',looking:['Goalkeeper','Midfielder']},
+    {id:'t3',name:'Marta Silva',kind:'Scout',city:'Lisbon',level:'Covers Portugal and Brazil',looking:['Winger','Striker']},
+    {id:'t4',name:'Kofi Mensah',kind:'Scout',city:'Accra',level:'Covers West Africa, ages 16 to 21',looking:['Defender','Midfielder']}
+  ],
+  managers:[
+    {id:'m1',name:'Karim Bensaid',style:'High press, 4-3-3',exp:12,avail:true,city:'Casablanca'},
+    {id:'m2',name:'Elena Rossi',style:'Possession, 3-5-2',exp:8,avail:true,city:'Milan'},
+    {id:'m3',name:'Jonas Berg',style:'Counter-attack, 4-4-2',exp:15,avail:false,city:'Gothenburg'}
+  ]
+};
+
+/* ---------- state (saved in the browser) ---------- */
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const state={
+  tab:'clips',
+  role:load('fc_role','player'),
+  data:load('fc_data',seed),
+  connected:new Set(load('fc_connected',[])),
+  liked:new Set(load('fc_liked',[])),
+  videos:{} // uploaded files live only for this session
+};
+const persist=()=>{save('fc_data',state.data);save('fc_connected',[...state.connected]);save('fc_liked',[...state.liked]);save('fc_role',state.role)};
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const initials=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const fmt=n=>n>=1000?(n/1000).toFixed(1).replace('.0','')+'k':n;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.id);toast.id=setTimeout(()=>t.classList.remove('show'),2200)}
+
+const ROLE_CTA={player:'Post a clip',scout:'Post what you are scouting',team:'Post a vacancy',manager:'Post your availability'};
+const CONNECT_LABEL={player:'Connect',scout:'Shortlist',team:'Contact',manager:'Connect'};
+
+/* ---------- card templates ---------- */
+const playIcon='<svg viewBox="0 0 20 20"><path d="M3 1l16 9-16 9z"/></svg>';
+function clipCard(c){
+  const liked=state.liked.has(c.id);
+  const media=state.videos[c.id]?`<video src="${state.videos[c.id]}" controls></video>`:(c.link?`<a class="play" href="${esc(c.link)}" target="_blank" rel="noopener" aria-label="Watch ${esc(c.title)}">${playIcon}</a>`:`<button class="play" aria-label="Preview clip" data-toast="Demo clip: add a video link or file when you post.">${playIcon}</button>`);
+  return `<article class="card"><div class="thumb">${media}<span class="tag">${esc(c.pos)}</span></div>
+  <div class="body"><h3>${esc(c.title)}</h3>
+  <div class="who"><div class="avatar">${initials(c.author)}</div><div><div>${esc(c.author)}</div><div class="meta">${fmt(c.views)} views</div></div></div>
+  <div class="row"><button class="like ${liked?'on':''}" data-like="${c.id}">${liked?'♥':'♡'} ${c.likes+(liked?1:0)}</button>
+  <button class="connect ${state.connected.has(c.author)?'on':''}" data-connect="${esc(c.author)}">${state.connected.has(c.author)?'Connected':CONNECT_LABEL[state.role]}</button></div></div></article>`;
+}
+function playerCard(p){
+  const on=state.connected.has(p.id);
+  return `<article class="card"><div class="body"><div class="who"><div class="avatar">${initials(p.name)}</div><div><h3>${esc(p.name)}</h3><div class="meta">${esc(p.city)} · ${p.age} years old</div></div></div>
+  <div class="chips"><span class="chip hot">${esc(p.pos)}</span><span class="chip">${esc(p.club)}</span></div>
+  <div class="chips"><span class="chip">${p.matches} matches</span><span class="chip">${p.goals} goals</span><span class="chip">${p.assists} assists</span></div>
+  <div class="row"><span class="meta">${p.club==='Free agent'?'Open to offers':'Under contract'}</span>
+  <button class="connect ${on?'on':''}" data-connect="${p.id}">${on?'Connected':CONNECT_LABEL[state.role]}</button></div></div></article>`;
+}
+function teamCard(t){
+  const on=state.connected.has(t.id);
+  return `<article class="card"><div class="body"><div class="who"><div class="avatar">${initials(t.name)}</div><div><h3>${esc(t.name)}</h3><div class="meta">${esc(t.kind)} · ${esc(t.city)}</div></div></div>
+  <div class="meta">${esc(t.level)}</div>
+  <div><div class="meta" style="margin-bottom:6px">Looking for</div><div class="chips">${t.looking.map(l=>`<span class="chip hot">${esc(l)}</span>`).join('')}</div></div>
+  <div class="row"><span></span><button class="connect ${on?'on':''}" data-connect="${t.id}">${on?'Connected':CONNECT_LABEL[state.role]}</button></div></div></article>`;
+}
+function managerCard(m){
+  const on=state.connected.has(m.id);
+  return `<article class="card"><div class="body"><div class="who"><div class="avatar">${initials(m.name)}</div><div><h3>${esc(m.name)}</h3><div class="meta">${esc(m.city)} · ${m.exp} years coaching</div></div></div>
+  <div class="chips"><span class="chip">${esc(m.style)}</span><span class="chip ${m.avail?'hot':''}">${m.avail?'Available now':'Currently employed'}</span></div>
+  <div class="row"><span></span><button class="connect ${on?'on':''}" data-connect="${m.id}">${on?'Connected':CONNECT_LABEL[state.role]}</button></div></div></article>`;
+}
+
+/* ---------- render ---------- */
+function render(){
+  const q=$('#q').value.trim().toLowerCase(), pos=$('#pos').value, d=state.data;
+  const match=o=>!q||Object.values(o).join(' ').toLowerCase().includes(q);
+  let items=[],tpl;
+  if(state.tab==='clips'){items=d.clips.filter(c=>match(c)&&(!pos||c.pos===pos));tpl=clipCard}
+  if(state.tab==='players'){items=d.players.filter(p=>match(p)&&(!pos||p.pos===pos));tpl=playerCard}
+  if(state.tab==='teams'){items=d.teams.filter(t=>match(t)&&(!pos||t.looking.includes(pos)));tpl=teamCard}
+  if(state.tab==='managers'){items=d.managers.filter(match);tpl=managerCard}
+  $('#grid').innerHTML=items.length?items.map(tpl).join(''):'<p class="empty">Nothing matches yet. Clear the filters or post something to get started.</p>';
+  $('#sPlayers').textContent=d.players.length;
+  $('#sClips').textContent=d.clips.length;
+  $('#sTeams').textContent=d.teams.length;
+  $('#mainCta').textContent=ROLE_CTA[state.role];
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===state.tab));
+  $('#pos').style.display=state.tab==='managers'?'none':'';
+}
+
+/* ---------- modal forms ---------- */
+const posOptions=POSITIONS.map(p=>`<option>${p}</option>`).join('');
+const FORMS={
+  player:{title:'Post a clip',btn:'Publish clip',html:`
+    <label for="f1">Title</label><input id="f1" required maxlength="70" placeholder="Two goals in the cup semi-final">
+    <label for="f2">Your position</label><select id="f2">${posOptions}</select>
+    <label for="f3">Video link (YouTube, Drive, etc.)</label><input id="f3" type="url" placeholder="https://">
+    <label for="f4">Or choose a video file</label><input id="f4" type="file" accept="video/*">`},
+  team:{title:'Post a vacancy',btn:'Publish vacancy',html:`
+    <label for="f1">Team name</label><input id="f1" required maxlength="50">
+    <label for="f2">Position needed</label><select id="f2">${posOptions}</select>
+    <label for="f3">City</label><input id="f3" required maxlength="40">
+    <label for="f4">Level</label><input id="f4" maxlength="50" placeholder="Division 3, under 19, amateur...">`},
+  scout:{title:'Post what you are scouting',btn:'Publish',html:`
+    <label for="f1">Your name</label><input id="f1" required maxlength="50">
+    <label for="f2">Position you are looking for</label><select id="f2">${posOptions}</select>
+    <label for="f3">City</label><input id="f3" required maxlength="40">
+    <label for="f4">Region or age range</label><input id="f4" maxlength="60" placeholder="North Africa, ages 17 to 21">`},
+  manager:{title:'Post your availability',btn:'Publish',html:`
+    <label for="f1">Your name</label><input id="f1" required maxlength="50">
+    <label for="f2">Playing style</label><input id="f2" required maxlength="50" placeholder="High press, 4-3-3">
+    <label for="f3">City</label><input id="f3" required maxlength="40">
+    <label for="f4">Years of experience</label><input id="f4" type="number" min="0" max="60" value="3">`}
+};
+function openModal(){
+  const f=FORMS[state.role];
+  $('#mTitle').textContent=f.title; $('#submitBtn').textContent=f.btn;
+  $('#mFields').innerHTML=f.html; $('#modal').showModal();
+}
+$('#form').addEventListener('submit',e=>{
+  const v=i=>document.getElementById('f'+i)?.value.trim();
+  const id='n'+Date.now(), r=state.role, d=state.data;
+  if(r==='player'){
+    const file=document.getElementById('f4').files[0];
+    if(file){state.videos[id]=URL.createObjectURL(file)}
+    d.clips.unshift({id,author:'You',pos:v(2),title:v(1),views:0,likes:0,link:v(3)});
+    state.tab='clips';
+  }
+  if(r==='team'||r==='scout'){
+    d.teams.unshift({id,name:v(1),kind:r==='team'?'Team':'Scout',city:v(3),level:v(4)||'Open to all levels',looking:[v(2)]});
+    state.tab='teams';
+  }
+  if(r==='manager'){
+    d.managers.unshift({id,name:v(1),style:v(2),exp:+v(4)||0,avail:true,city:v(3)});
+    state.tab='managers';
+  }
+  persist(); render(); toast('Published');
+});
+$('#cancel').onclick=()=>$('#modal').close();
+
+/* ---------- events ---------- */
+$('#grid').addEventListener('click',e=>{
+  const c=e.target.closest('[data-connect]'),l=e.target.closest('[data-like]'),t=e.target.closest('[data-toast]');
+  if(c){const k=c.dataset.connect;state.connected.has(k)?state.connected.delete(k):state.connected.add(k);persist();render();toast(state.connected.has(k)?'Request sent':'Connection removed')}
+  if(l){const k=l.dataset.like;state.liked.has(k)?state.liked.delete(k):state.liked.add(k);persist();render()}
+  if(t)toast(t.dataset.toast);
+});
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{state.tab=t.dataset.tab;render()});
+$('#q').oninput=render; $('#pos').onchange=render;
+$('#role').onchange=e=>{state.role=e.target.value;persist();render()};
+$('#mainCta').onclick=openModal;
+$('#browse').onclick=()=>{state.tab='players';render();$('#main').scrollIntoView()};
+
+$('#role').value=state.role;
+render();
+</script>
+</body>
+</html>
